@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка статуса сотрудника</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        #result { font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h2>Проверка прав сотрудника</h2>
+    <input type="text" id="employeeId" placeholder="Введите ID сотрудника">
+    <button onclick="checkStatus()">Проверить</button>
+    <div id="result"></div>
+
+    <script>
+        async function checkStatus() {
+            const id = document.getElementById('employeeId').value.trim();
+            const resultDiv = document.getElementById('result');
+            if (!id) return alert('Введите ID');
+
+            resultDiv.innerText = 'Загрузка...';
+
+            try {
+                const response = await fetch(`/api/check-status?id=${id}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `Статус: <span style="color: green;">${data.status}</span>`;
+                } else {
+                    resultDiv.innerHTML = `Ошибка: <span style="color: red;">${data.error}</span>`;
+                }
+            } catch (err) {
+                resultDiv.innerText = 'Ошибка соединения с сервером';
+            }
+        }
+    </script>
+</body>
+</html>
